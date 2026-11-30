@@ -116,6 +116,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             <div className="lg:col-span-5 relative mt-2 lg:mt-0">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div
+                  id="service-hero-image"
                   className={`relative w-full rounded-2xl overflow-hidden shadow-luxury-lg bg-navy-secondary border border-gold/30 ${
                     isLap
                       ? "h-[260px] xs:h-[300px] sm:h-[380px] lg:h-[460px]"
