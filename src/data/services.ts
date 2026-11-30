@@ -503,7 +503,8 @@ export const SERVICES: ServiceItem[] = [
     iconName: "Building2",
     shortDescription: "Structured mortgage financing against existing residential or commercial property in Hyderabad with long tenures and lower interest rates.",
     heroImage: SITE_IMAGES.propertyLoanImage,
-    imageAlt: "High-value commercial and residential real estate assets in Hyderabad eligible for property mortgage loans",
+    imageAlt:
+      "Modern luxury two-story villa with glass balconies and ambient lighting for Loan Against Property in Hyderabad — SS Associate",
     overview: [
       "A Loan Against Property (LAP)—also referred to as a mortgage loan—is a secured lending facility where you pledge a clear-titled residential, commercial, or industrial property to access substantial funds without liquidating ownership.",
       "Because the loan is backed by physical real estate collateral, lending institutions are generally able to offer significantly lower interest rates and extended repayment tenures (often up to 15 years) compared to unsecured borrowing options.",

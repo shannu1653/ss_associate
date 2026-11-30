@@ -68,10 +68,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/logo.svg",
+        url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "SS Associate Financial Services Hyderabad",
+        alt: "SS Associate - Your Trusted Financial Partner Begumpet Hyderabad",
       },
     ],
   },
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     title: "SS Associate | Your Trusted Financial Partner - Hyderabad",
     description:
       "Comprehensive loan consultancy in Begumpet, Hyderabad for Home, Personal, Business, Vehicle, and Education Loans.",
-    images: ["/images/logo.svg"],
+    images: ["/images/og-image.jpg"],
   },
   robots: {
     index: true,

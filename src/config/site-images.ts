@@ -55,9 +55,8 @@ export const SITE_IMAGES: SiteImagesConfig = {
   carLoanImage:
     "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
 
-  // Service: Loan Against Property / LAP (High-Value Commercial Real Estate)
-  propertyLoanImage:
-    "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=80",
+  // Service: Loan Against Property / LAP (Modern Luxury Villa Architecture in Hyderabad)
+  propertyLoanImage: "/images/loan-against-property-home.jpg",
 
   // Service: Education Loan Assistance (Global Academic Institutions)
   educationLoanImage:

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { COMPANY } from "@/data/company";
 
 interface LogoProps {
@@ -7,57 +8,64 @@ interface LogoProps {
   showTagline?: boolean;
 }
 
-export function Logo({ variant = "header", className = "", showTagline = true }: LogoProps) {
+export function Logo({ variant = "header", className = "" }: LogoProps) {
   const isDark = variant === "dark";
   const isHeader = variant === "header";
 
   return (
     <Link
       href="/"
-      className={`group inline-flex items-center gap-2 sm:gap-2.5 transition-opacity hover:opacity-95 shrink min-w-0 ${className}`}
+      className={`group inline-flex items-center transition-opacity hover:opacity-95 shrink-0 ${className}`}
+      aria-label={`${COMPANY.name} - Home`}
     >
-      {/* Monogram Crest Emblem */}
-      <div
-        className={`relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border font-playfair font-bold shadow-sm transition-all duration-300 group-hover:border-gold group-hover:shadow-gold-glow ${
-          isDark
-            ? "border-gold/60 bg-navy-secondary text-gold"
-            : isHeader
-            ? "border-gold/50 bg-navy-secondary text-gold md:border-gold/40 md:bg-navy md:text-gold"
-            : "border-gold/40 bg-navy text-gold"
-        }`}
-      >
-        <span className="text-base sm:text-lg tracking-wider">SS</span>
-        {/* Subtle inner corner accents */}
-        <div className="absolute inset-0.5 rounded-[4px] border border-gold/20 pointer-events-none" />
-      </div>
-
-      {/* Brand Wordmark & Tagline */}
-      <div className="flex flex-col text-left min-w-0">
-        <span
-          className={`font-playfair text-sm sm:text-base lg:text-lg font-bold tracking-wider leading-tight transition-colors truncate ${
-            isDark
-              ? "text-white group-hover:text-gold-light"
-              : isHeader
-              ? "text-white md:text-navy group-hover:text-gold-light md:group-hover:text-gold-dark"
-              : "text-navy group-hover:text-gold-dark"
-          }`}
-        >
-          {COMPANY.name}
-        </span>
-        {showTagline && (
-          <span
-            className={`text-[8px] sm:text-[9px] font-medium tracking-[0.16em] uppercase truncate hidden xs:block ${
-              isDark
-                ? "text-gold-light/80"
-                : isHeader
-                ? "text-gold-light/80 md:text-muted"
-                : "text-muted"
-            }`}
-          >
-            {COMPANY.tagline}
-          </span>
-        )}
-      </div>
+      {isHeader ? (
+        <>
+          {/* Mobile view (< md): dark-background version against dark petrol teal */}
+          <div className="block md:hidden shrink-0">
+            <Image
+              src="/images/ss-associate-logo-white.png"
+              alt={`${COMPANY.name} - ${COMPANY.tagline}`}
+              width={1024}
+              height={512}
+              priority
+              className="h-10 xs:h-11 sm:h-12 w-auto object-contain"
+            />
+          </div>
+          {/* Desktop view (md+): standard version against clean white header */}
+          <div className="hidden md:block shrink-0">
+            <Image
+              src="/images/ss-associate-logo.png"
+              alt={`${COMPANY.name} - ${COMPANY.tagline}`}
+              width={1024}
+              height={512}
+              priority
+              className="h-11 md:h-12 lg:h-14 w-auto object-contain"
+            />
+          </div>
+        </>
+      ) : isDark ? (
+        <div className="shrink-0">
+          <Image
+            src="/images/ss-associate-logo-white.png"
+            alt={`${COMPANY.name} - ${COMPANY.tagline}`}
+            width={1024}
+            height={512}
+            priority
+            className="h-10 xs:h-11 sm:h-12 lg:h-14 w-auto object-contain"
+          />
+        </div>
+      ) : (
+        <div className="shrink-0">
+          <Image
+            src="/images/ss-associate-logo.png"
+            alt={`${COMPANY.name} - ${COMPANY.tagline}`}
+            width={1024}
+            height={512}
+            priority
+            className="h-10 xs:h-11 sm:h-12 lg:h-14 w-auto object-contain"
+          />
+        </div>
+      )}
     </Link>
   );
 }

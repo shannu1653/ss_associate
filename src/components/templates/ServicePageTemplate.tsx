@@ -40,6 +40,8 @@ interface ServicePageTemplateProps {
 export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
   const IconComponent = iconMap[service.iconName] || Briefcase;
 
+  const isLap = service.slug === "loan-against-property-hyderabad";
+
   return (
     <>
       <FAQJsonLd faqs={service.faqs} />
@@ -113,19 +115,37 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             {/* Right Column: Hero Image Card (5 cols) */}
             <div className="lg:col-span-5 relative mt-2 lg:mt-0">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div className="relative h-[240px] xs:h-[280px] sm:h-[380px] lg:h-[460px] w-full rounded-2xl overflow-hidden shadow-luxury-lg bg-navy-secondary border border-gold/30">
+                <div
+                  className={`relative w-full rounded-2xl overflow-hidden shadow-luxury-lg bg-navy-secondary border border-gold/30 ${
+                    isLap
+                      ? "h-[260px] xs:h-[300px] sm:h-[380px] lg:h-[460px]"
+                      : "h-[240px] xs:h-[280px] sm:h-[380px] lg:h-[460px]"
+                  }`}
+                >
                   <Image
                     src={service.heroImage}
                     alt={service.imageAlt}
                     fill
                     priority
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
-                    className="object-cover"
+                    className="object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-transparent to-transparent" />
+                  <div
+                    className={`absolute inset-0 ${
+                      isLap
+                        ? "bg-gradient-to-t from-navy-900/20 via-transparent to-transparent pointer-events-none"
+                        : "bg-gradient-to-t from-navy-900/90 via-transparent to-transparent"
+                    }`}
+                  />
 
-                  {/* Bottom badge */}
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 xs:bottom-3 xs:left-3 xs:right-3 sm:bottom-6 sm:left-6 sm:right-6 p-2.5 xs:p-3 sm:p-4 rounded-xl bg-navy/90 backdrop-blur-md border border-gold/40 text-left">
+                  {/* Badge: For LAP, placed at top to keep golden wave banner and entrance unblocked; default at bottom */}
+                  <div
+                    className={`absolute p-2.5 xs:p-3 sm:p-4 rounded-xl bg-navy/90 backdrop-blur-md border border-gold/40 text-left ${
+                      isLap
+                        ? "top-2.5 left-2.5 xs:top-3 xs:left-3 sm:top-4 sm:left-4 max-w-[85%]"
+                        : "bottom-2.5 left-2.5 right-2.5 xs:bottom-3 xs:left-3 xs:right-3 sm:bottom-6 sm:left-6 sm:right-6"
+                    }`}
+                  >
                     <div className="flex items-center gap-2.5 sm:gap-3">
                       <div className="w-8 h-8 xs:w-10 xs:h-10 rounded-lg bg-gold/20 flex items-center justify-center text-gold shrink-0">
                         <IconComponent className="w-4 h-4 xs:w-5 xs:h-5" aria-hidden="true" />
